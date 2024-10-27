@@ -1,9 +1,17 @@
 # TeamServer Listeners
 
-4 types of listeners are available from the TeamServer: HTTP, HTTPS that start a web server on the given port, TCP that start a TCP server on the given port and GitHub that use GitHub issues from a project like "maxDcb/C2TeamServer" and a personal access token (with issues write rights).
+Their is 4 types of listeners are available from the TeamServer: HTTP, HTTPS, TCP and. They are started from the Listeners section of the client, by right clicking, "Add", "add Listener" then "OK":
 
 ![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/AddListener.png?raw=true)
 
 ![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/AddListenerTypes.png?raw=true)
 
 ![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/Listeners.png?raw=true)
+
+# Beacon listeners
+
+Beacon can also host listener of 2 types SMB and TCP. They are started using the "listener" command in the session section. Using this feature a chain of Beacon can be created:
+
+![image](https://github.com/user-attachments/assets/52935dba-4225-4ae1-9475-b09712e75e81)
+
+![image](https://github.com/user-attachments/assets/03171698-cc36-4b39-805f-e99a928b4157)
