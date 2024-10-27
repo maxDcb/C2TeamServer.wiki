@@ -5,13 +5,6 @@
 </p>
 
 Exploration is a redteam Command and Control framework.  
-This repository contains the TeamServer and the Client.  
-The release includes the TeamServer the Client with preconfigured certificate as well as the beacons and modules for windows from [C2Implant](https://github.com/maxDcb/C2Implant).
-
-```
-wget -q $(wget -q -O - 'https://api.github.com/repos/maxDcb/C2TeamServer/releases/latest' | jq -r '.assets[] | select(.name=="Release.tar.gz").browser_download_url') -O ./C2TeamServer.tar.gz
-mkdir C2TeamServer && tar xf C2TeamServer.tar.gz -C C2TeamServer --strip-components 1
-```
 
 # Introduction
 
@@ -21,7 +14,7 @@ Listener and Beacons can communicate through TCP, SMB, HTTP ,HTTPS and Github is
 
 ![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/ListenersAndSessions.png?raw=true)
 
-A compiled version of the TeamServer is ready to use in the Releases, with some default certificats for GRPC communication and HTTP Listener:
+A compiled version of the TeamServer is ready to use in the Releases of [C2TeamServer](https://github.com/maxDcb/C2TeamServer), with some default certificats for GRPC communication and HTTPS Listener:
 
 The TeamServer binary is in Release/TeamServer  
 it's launched using 
