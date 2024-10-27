@@ -1,10 +1,8 @@
-# Exploration C2
+# What it is
 
 <p align="center">
 <img src="https://github.com/maxDcb/C2TeamServer/blob/master/images/Exploration1.png?raw=true" />
 </p>
-
-## What it is
 
 Exploration is a redteam Command and Control framework.  
 This repository contains the TeamServer and the Client.  
@@ -15,7 +13,7 @@ wget -q $(wget -q -O - 'https://api.github.com/repos/maxDcb/C2TeamServer/release
 mkdir C2TeamServer && tar xf C2TeamServer.tar.gz -C C2TeamServer --strip-components 1
 ```
 
-## Introduction
+# Introduction
 
 The TeamServer is a stand alone application, coded in c++, that handle listeners. The client, coded in python, communicate with the TeamServer through GRPC.  
 Beacons run on the victime host. Each Beacons which connects back to the TeamServer open a new session. This session is used to control the Beacon, send commands and receive results.  
