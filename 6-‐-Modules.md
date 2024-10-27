@@ -1,12 +1,28 @@
-# Modules
+# Modules introduction
 
-Modules are additional functionalities for the TeamServer and the Beacon.
-They are part of 3 world:
-* Linux library .so for the TeamServer that are loaded by the TeamServer at start or upon instrution of reloading. 
-* Linux library .so for the Beacon that are loaded by the Beacon when send with the loadModule instruction. When compiled to this end they doesn't contain any static strings, and only the necessary functions.
-* Windows library .dll for the Breacon that are loaded by the Beacon when send with the loadModule instruction. When compiled to this end they doesn't contain any static strings, and only the necessary functions.
+Modules are additional functionalities for the TeamServer and the Beacon. They are libraries loaded dynamically at runtime. On the Beacon side they never touch the disk.
 
-To this end modules are identified by Name TeamServer side and by hash Beacon side. In the same fashion error are represented by integer Beacon side and the translation is done TeamServer side.
+They can be compiled 3 ways:
+
+* Linux library .so for the TeamServer that are loaded by the TeamServer at start. 
+
+![image](https://github.com/user-attachments/assets/1ba426b0-73da-4185-92c9-a31241363192)
+
+* Linux library .so for the Beacon that are loaded by the Beacon when send with the loadModule instruction. When compiled to this end they don't contain any static strings, and only the necessary functions.
+
+![image](https://github.com/user-attachments/assets/133fcb48-fe4c-4ce4-b44c-132c13fea83e)
+
+* Windows library .dll for the Breacon that are loaded by the Beacon when send with the loadModule instruction. When compiled to this end they don't contain any static strings, and only the necessary functions.
+
+![image](https://github.com/user-attachments/assets/b98c0544-498c-43bb-b2b3-d5cebc397d6b)
+
+The same files are compile in 3 different way to produce the 3 modules. For OPSEC reason modules are identified by name on the TeamServer side and by hash on the Beacon side. In the same fashion error are represented by integer Beacon side and the translation is done TeamServer side avoiding as much as possible static strings on the victime side.
+
+# Implementation
+
+Modules are classes inheriting from ModuleCmd that implement 5 members and export a constructor function named moduleNameConstuctor:
+
+![image](https://github.com/user-attachments/assets/487da9ef-c3ee-4d4d-a70c-50f6df716e1e)
 
 ```
 virtual int init(std::vector<std::string>& splitedCmd, C2Message& c2Message) = 0;
@@ -18,23 +34,43 @@ virtual int recurringExec (C2Message& c2RetMessage) {return 0;};
 
 ## init
 
-Executed TeamServer side and prepare the message send to the beacon. It can contain strings that are not embedded in the module send to the beacon when compiled in release mode
+```
+init(std::vector<std::string>& splitedCmd, C2Message& c2Message)
+```
+
+Executed TeamServer side. Prepare the message send to the beacon. It can contain strings that are not embedded in the module send to the beacon when compiled in release mode.
 
 ## process
 
-Executed in Beacon side. Result is store in RetMessage. It doesn't contain any static strings, if an error occur it fill the errorCode of C2Message.
+```
+int process(C2Message& c2Message, C2Message& c2RetMessage)
+```
+
+Executed in Beacon side. Performe the main functionalities, the result is store in RetMessage. It shouldn't contain any static strings, if an error occur it fills the errorCode of C2Message.
 
 ## followUp
 
-Executed TeamServer side in case their is some action to be taken after the execution of the module. For exemple in the case of download, the followUp is in charge of saving the file into disk.
+```
+int followUp(const C2Message &c2RetMessage)
+```
+
+Executed TeamServer side in case their is some action to be taken after the execution (Beacon side) of the module. For exemple in the case of download, the followUp is in charge of saving the file into disk. It can be omitted if their is nothing to do for a specific module.
 
 ## errorCodeToMsg
+
+```
+int errorCodeToMsg(const C2Message &c2RetMessage, std::string& errorMsg)
+```
 
 Executed TeamServer side, translate any error code into the associated message to be send to the client.
 
 ## recurringExec
 
-Exectued Beacon side in case their is a recuring action to be taken. For exemple the KeyLogger send any additional key pressed to the TeamServer each time their is a new communication made from the Beacon to the TeamServer.
+```
+int recurringExec (C2Message& c2RetMessage)
+```
+
+Executed Beacon side in the case where their is a recurring action to be taken. For exemple the KeyLogger send any additional key pressed to the TeamServer each time their is a new communication made from the Beacon to the TeamServer.
 
 # Modules list
 
