@@ -1,6 +1,6 @@
 # TeamServer Listeners
 
-Their is 4 types of listeners are available from the TeamServer: HTTP, HTTPS, TCP and. They are started from the Listeners section of the client, by right clicking, "Add", "add Listener" then "OK":
+Their is 4 types of listeners are available from the TeamServer: HTTP, HTTPS, TCP and DNS. They are started from the Listeners section of the client, by right clicking, "Add", "add Listener" then "OK":
 
 ![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/AddListener.png?raw=true)
 
