@@ -16,7 +16,7 @@ Terminal tab is use to interact with the TeamServer. Currently, there are 3 comm
 | Mehode           | Description      |
 | :--------------- | :--------------- |
 | Host             | Upload a file on the teamserver to be downloaded by a web request from a web listener (http/https). |
-| Generate         | Mode available: <br>WindowsExecutable generate 2 droppers, an EXE and a DLL from the appropriate beacon link to the given listener. |
+| Generate         | Mode available: <br>WindowsExecutable generate 2 droppers, an EXE and a DLL from the appropriate beacon link to the given listener.<br>GoWindowsExecutable, generate 3 modules dropper compiled with go, one EXE, one DLL and one SVC from the appropriate beacon link to the given listener |
 | GenerateAndHost  | Mode available: <br>PowershellWebDelivery generate a payload that is store on the teamserver to be downloaded by a web request from a web listener (http/https), and the one-liner in powershell to deliver the payload. |
 
 ## Session
