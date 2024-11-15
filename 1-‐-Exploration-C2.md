@@ -12,7 +12,9 @@ The TeamServer is a stand alone application, coded in c++, that handle listeners
 Beacons run on the victime host. Each Beacons which connects back to the TeamServer open a new session. This session is used to control the Beacon, send commands and receive results.  
 Listener and Beacons can communicate through TCP, SMB, HTTP, HTTPS and Github issues depending on the situation.
 
-![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/ListenersAndSessions.png?raw=true)
+
+![image](https://github.com/user-attachments/assets/e7886c64-de3b-496d-ac5a-21cee68a1d7b)
+
 
 A compiled version of the TeamServer is ready to use in the Releases of [C2TeamServer](https://github.com/maxDcb/C2TeamServer), with some default certificates for GRPC communication and HTTPS Listener:
 
