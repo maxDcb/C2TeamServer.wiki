@@ -40,7 +40,7 @@ sudo apt search golang-go
 ```
 
 ```bash
-user-[~]$ cd  Release/Client 
+user-[~]$ cd Release/Client 
 # --dev is to specify that the GRPC hostname in the SSL certificat will not be checked
 # --ip is the ip of the TeamServer
 user-[~/Release/Client]$ python3 GUI.py --ip 127.0.0.0 --port 50051 --dev
