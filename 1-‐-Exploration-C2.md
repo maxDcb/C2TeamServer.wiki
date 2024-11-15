@@ -30,11 +30,17 @@ The Python Client is in Release/Client
 It's launched using 'python3 GUI.py'  
 
 ```
+# For the client
 pip3 install pycryptodome
 pip3 install grpcio==1.66.1
 pip3 install PyQt5
 pip3 install pyqtdarktheme
 pip3 install protobuf==5.27.0
+
+# For Generate WindowsExecutable & Generate GoWindowsExecutable
+sudo apt install gcc-mingw-w64
+sudo apt install g++-mingw-w64
+sudo apt search golang-go
 ```
 
 ```
