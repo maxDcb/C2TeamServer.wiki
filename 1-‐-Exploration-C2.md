@@ -18,12 +18,10 @@ A compiled version of the TeamServer is ready to use in the Releases of [C2TeamS
 
 The TeamServer binary compiled for linux is in Release/TeamServer:
 
-```console
+```bash
 user-[~]$ cd Release/TeamServer  
 user-[~/Release/TeamServer]$ ./TeamServer
 ```
-
-![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/TeamServerLaunch.png?raw=true)
 
 The python client is in Release/Client:
 
@@ -41,7 +39,7 @@ sudo apt install g++-mingw-w64
 sudo apt search golang-go
 ```
 
-```console
+```bash
 user-[~]$ cd  Release/Client 
 # --dev is to specify that the GRPC hostname in the SSL certificat will not be checked
 # --ip is the ip of the TeamServer
