@@ -3,7 +3,7 @@
 The client is composed of 3 main sections:
 * Listeners section where are listed the Listeners running on the TeamServer and the one running on Beacons.
 * Sessions section where are listed the Beacon that connected to a Listener
-* Session section with a Terminal tab to interact with the TeamServer and Sessions tab to interact with active Beacons.
+* Console section with a Terminal tab to interact with the TeamServer and Sessions tab to interact with active Beacons.
 
 ![image](https://github.com/user-attachments/assets/a51d91df-3407-4963-bf10-56eb5da0b326)
 
