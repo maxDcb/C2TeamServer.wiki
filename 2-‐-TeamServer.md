@@ -7,5 +7,13 @@ At start the TeamServer it is loading libraries (.so) specially build for it:
 
 Those libraries represent capabilities that can be sent to a running beacon, it goes from ls, tree, to assemblyExec and psExec. Those modules only dynamically loaded and can expend indefinitely the capability of a running beacon.
  
+## Configuration
 
+Some configuration can be set in TeamServerConfig.json notalby some network config table enable the use of droppers:
+
+```
+"DomainName": "",                                                       
+"ExposedIp": "",                                                                                                                                     
+"IpInterface": "eth0",
+```
 
