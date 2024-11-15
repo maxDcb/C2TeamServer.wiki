@@ -44,7 +44,108 @@ it's launched using './TeamServer'
 The Python Client is in ./Release/Client  
 It's launched using 'python3 GUI.py'  
 
-![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/ReleaseTeamServerClient.png?raw=true)
+```console
+tree ./Release
+├── Client
+...
+│   ├── GUI.py
+├── LinuxBeacons
+│   ├── BeaconDns
+│   ├── BeaconGithub
+│   ├── BeaconHttp
+│   ├── BeaconSmb
+│   ├── BeaconTcp
+│   └── libBeaconHttpDll.so
+├── LinuxModules
+│   ├── libAssemblyExec.so
+│   ├── libCat.so
+│   ├── libChangeDirectory.so
+│   ├── libChisel.so
+│   ├── libCoff.so
+│   ├── libDownload.so
+│   ├── libEvasion.so
+│   ├── libInject.so
+│   ├── libKerberosUseTicket.so
+│   ├── libKeyLogger.so
+│   ├── libListDirectory.so
+│   ├── libListProcesses.so
+│   ├── libMakeToken.so
+│   ├── libPowershell.so
+│   ├── libPrintWorkingDirectory.so
+│   ├── libPsExec.so
+│   ├── libRev2self.so
+│   ├── libRun.so
+│   ├── libScript.so
+│   ├── libSpawnAs.so
+│   ├── libStealToken.so
+│   ├── libTree.so
+│   ├── libUpload.so
+│   └── libWmiExec.so
+├── Scripts
+├── TeamServer
+...
+│   ├── TeamServer
+│   └── TeamServerConfig.json
+├── TeamServerModules
+│   ├── libAssemblyExec.so
+│   ├── libCat.so
+│   ├── libChangeDirectory.so
+│   ├── libChisel.so
+│   ├── libCoff.so
+│   ├── libDownload.so
+│   ├── libEvasion.so
+│   ├── libInject.so
+│   ├── libKerberosUseTicket.so
+│   ├── libKeyLogger.so
+│   ├── libListDirectory.so
+│   ├── libListProcesses.so
+│   ├── libMakeToken.so
+│   ├── libPowershell.so
+│   ├── libPrintWorkingDirectory.so
+│   ├── libPsExec.so
+│   ├── libRev2self.so
+│   ├── libRun.so
+│   ├── libScript.so
+│   ├── libSpawnAs.so
+│   ├── libStealToken.so
+│   ├── libTree.so
+│   ├── libUpload.so
+│   └── libWmiExec.so
+├── Tools
+├── WindowsBeacons
+│   ├── BeaconDns.exe
+│   ├── BeaconGithub.exe
+│   ├── BeaconHttpDll.dll
+│   ├── BeaconHttp.exe
+│   ├── BeaconSmb.exe
+│   └── BeaconTcp.exe
+├── WindowsModules
+│   ├── AssemblyExec.dll
+│   ├── Cat.dll
+│   ├── ChangeDirectory.dll
+│   ├── Chisel.dll
+│   ├── Coff.dll
+│   ├── Download.dll
+│   ├── Evasion.dll
+│   ├── Inject.dll
+│   ├── KerberosUseTicket.dll
+│   ├── KeyLogger.dll
+│   ├── ListDirectory.dll
+│   ├── ListProcesses.dll
+│   ├── MakeToken.dll
+│   ├── Powershell.dll
+│   ├── PrintWorkingDirectory.dll
+│   ├── PsExec.dll
+│   ├── Rev2self.dll
+│   ├── Run.dll
+│   ├── Script.dll
+│   ├── SpawnAs.dll
+│   ├── StealToken.dll
+│   ├── Tree.dll
+│   ├── Upload.dll
+│   └── WmiExec.dll
+└── www
+```
 
 # Build Beacons & Modules
 
