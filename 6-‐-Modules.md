@@ -84,10 +84,12 @@ Beacon spawn with whose modules already loaded, they are statically linked at ru
 | unloadModule     |Unload module DLL loaded by loadModule.|
 | socks            |Start a socks5 server on the TeamServer and tunnel the traffic to the Beacon.<br>The tunneling is done using the communication protocol of the beacon.<br>Only one socks5 server can be opened at a time.<br>exemple:<br> - socks start 1080 <br> - socks stop|
 | listener         |Start a tcp or smb listener on the beacon.|
-| listener         |Start a tcp or smb listener on the beacon.|
+| sleep            |Set the sleep time in sec for the beacon.|
+| end              |Stop the beacon.|
 
+# Additional Modules
 
-# Modules list
+Those modules are provided with the Release, as DLL/SO. They can be specific for Windows or Linux:
 
 | Modules          | Description      |
 | :--------------- | :--------------- |
