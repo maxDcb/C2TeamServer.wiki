@@ -57,7 +57,3 @@ cd  Release/Client
 # --ip is the ip of the TeamServer
 python3 GUI.py --ip 127.0.0.0 --port 50051 --dev
 ```
-
-## Wiki
-
-For more information, please visit the [wiki](https://github.com/maxDcb/C2TeamServer/wiki)
