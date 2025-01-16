@@ -1,8 +1,18 @@
-# Build TeamServer
+# Build
+
+The full project is composed of three repositories: C2TeamServer, C2Implant, and C2LinuxImplant.
+* C2TeamServer is built on Linux using CMake and g++. It uses Conan as a dependency manager.
+* C2Implant is built on Windows using CMake and the Microsoft Visual C++ (MSVC) compiler. It does not use any dependency manager.
+* C2LinuxImplant is built on Linux using CMake and g++. It does not use any dependency manager.
+
+Moreover, the TeamServer and the Client GUI are both included in C2TeamServer for convenience, as they share a common gRPC messaging system.
+
+Once everything is compiled, all the different parts must be placed in the Release folder with the correct folder hierarchy, which can be configured in 'TeamServerConfig.json'. This ensures that the TeamServer can locate all components during execution.
+
 
 ## Sumbodule & External Projects:  
 
-* [Donut](https://github.com/TheWover/donut): Creat shellcode from PE files.  
+* [Donut](https://github.com/TheWover/donut): Create shellcode from PE files.  
 * [cpp-httplib](https://github.com/yhirose/cpp-httplib): Http and Https Listener.  
 * [CoffLoader](https://github.com/trustedsec/COFFLoader): Run object files from [CS-Situational-Awareness-BOF](https://github.com/trustedsec/CS-Situational-Awareness-BOF).
 * [MemoryModule](https://github.com/fancycode/MemoryModule): Load DLL at runtime.
@@ -12,6 +22,8 @@
 
 
 ## Build
+
+The following dependencies must be installed before compiling:
 
 ```
 sudo apt install gcc-mingw-w64
@@ -28,124 +40,21 @@ pip3 install protobuf==5.27.0
 
 conan profile detect
 
+# getting the source
 git clone https://github.com/maxDcb/C2TeamServer.git
 cd C2TeamServer
 git submodule update --init
 
+# Compiling: The first compilation may take some time as Conan might need to compile the dependencies, depending on your Conan configuration.
 mkdir build
 cd build
 cmake .. -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=./conan_provider.cmake
 make -j4
 ```
 
-The TeamServer binary is in ./Release/TeamServer  
-it's launched using './TeamServer'  
+The TeamServer binary is copied to ./Release/TeamServer along with the default certificate. The Client is copied to ./Release/Client with the messaging system and the default certificate.
+The Linux TeamServer version of the modules is also compiled and copied to ./Release/Modules. These modules should be placed in the TeamServerModulesDirectoryPath, which has a default value of ./Release/TeamServerModules. They are loaded when the TeamServer starts.
 
-The Python Client is in ./Release/Client  
-It's launched using 'python3 GUI.py'  
-
-```console
-tree ./Release
-├── Client
-...
-│   ├── GUI.py
-├── LinuxBeacons
-│   ├── BeaconDns
-│   ├── BeaconGithub
-│   ├── BeaconHttp
-│   ├── BeaconSmb
-│   ├── BeaconTcp
-│   └── libBeaconHttpDll.so
-├── LinuxModules
-│   ├── libAssemblyExec.so
-│   ├── libCat.so
-│   ├── libChangeDirectory.so
-│   ├── libChisel.so
-│   ├── libCoff.so
-│   ├── libDownload.so
-│   ├── libEvasion.so
-│   ├── libInject.so
-│   ├── libKerberosUseTicket.so
-│   ├── libKeyLogger.so
-│   ├── libListDirectory.so
-│   ├── libListProcesses.so
-│   ├── libMakeToken.so
-│   ├── libPowershell.so
-│   ├── libPrintWorkingDirectory.so
-│   ├── libPsExec.so
-│   ├── libRev2self.so
-│   ├── libRun.so
-│   ├── libScript.so
-│   ├── libSpawnAs.so
-│   ├── libStealToken.so
-│   ├── libTree.so
-│   ├── libUpload.so
-│   └── libWmiExec.so
-├── Scripts
-├── TeamServer
-...
-│   ├── TeamServer
-│   └── TeamServerConfig.json
-├── TeamServerModules
-│   ├── libAssemblyExec.so
-│   ├── libCat.so
-│   ├── libChangeDirectory.so
-│   ├── libChisel.so
-│   ├── libCoff.so
-│   ├── libDownload.so
-│   ├── libEvasion.so
-│   ├── libInject.so
-│   ├── libKerberosUseTicket.so
-│   ├── libKeyLogger.so
-│   ├── libListDirectory.so
-│   ├── libListProcesses.so
-│   ├── libMakeToken.so
-│   ├── libPowershell.so
-│   ├── libPrintWorkingDirectory.so
-│   ├── libPsExec.so
-│   ├── libRev2self.so
-│   ├── libRun.so
-│   ├── libScript.so
-│   ├── libSpawnAs.so
-│   ├── libStealToken.so
-│   ├── libTree.so
-│   ├── libUpload.so
-│   └── libWmiExec.so
-├── Tools
-├── WindowsBeacons
-│   ├── BeaconDns.exe
-│   ├── BeaconGithub.exe
-│   ├── BeaconHttpDll.dll
-│   ├── BeaconHttp.exe
-│   ├── BeaconSmb.exe
-│   └── BeaconTcp.exe
-├── WindowsModules
-│   ├── AssemblyExec.dll
-│   ├── Cat.dll
-│   ├── ChangeDirectory.dll
-│   ├── Chisel.dll
-│   ├── Coff.dll
-│   ├── Download.dll
-│   ├── Evasion.dll
-│   ├── Inject.dll
-│   ├── KerberosUseTicket.dll
-│   ├── KeyLogger.dll
-│   ├── ListDirectory.dll
-│   ├── ListProcesses.dll
-│   ├── MakeToken.dll
-│   ├── Powershell.dll
-│   ├── PrintWorkingDirectory.dll
-│   ├── PsExec.dll
-│   ├── Rev2self.dll
-│   ├── Run.dll
-│   ├── Script.dll
-│   ├── SpawnAs.dll
-│   ├── StealToken.dll
-│   ├── Tree.dll
-│   ├── Upload.dll
-│   └── WmiExec.dll
-└── www
-```
 
 # Build Beacons & Modules
 
@@ -173,7 +82,7 @@ cd buildWindows
 
 ### Windows x64
 
-with "x64 Native Tools Command Prompt for VS":  
+Within "x64 Native Tools Command Prompt for VS" console:  
 
 ```
 # Without tests and logs  
@@ -183,8 +92,7 @@ cmake  -G "Visual Studio 17 2022" -DWITH_TESTS=ON ..
 msbuild .\C2Implant.sln /property:Configuration=Release -m  
 ```
 
-or  
-compile the generated C2.sln in release with Visual studio (config Runtime Library Multi-threaded (/MT) & Release)   
+or it should be possible to compile the generated C2.sln in Release mode with Visual Studio. Configure the Runtime Library to Multi-threaded (/MT) and set the build configuration to Release.
 
 
 ### Windows x86
@@ -198,3 +106,5 @@ msbuild .\C2Implant.sln /property:Configuration=Release /p:Platform=Win32 -m
 
 Beacons are in: "Release\Beacons"  
 Modules DLL in: "Release\Modules"   
+
+These artifacts should be placed in the WindowsModulesDirectoryPath and WindowsBeaconsDirectoryPath, which have default values of ./Release/WindowsModules and ./Release/WindowsBeacons, respectively, in the TeamServer context, to be used by the TeamServer during execution.
