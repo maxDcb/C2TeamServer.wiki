@@ -1,20 +1,20 @@
 # Introduction
 
-Modules are additional functionalities for the TeamServer and the Beacon. They are libraries loaded dynamically at runtime. On the Beacon side they never touch the disk.
+Modules are additional functionalities for the TeamServer and the Beacon. They are libraries loaded dynamically at runtime. On the Beacon side, they never touch the disk.
 
-They can be compiled 3 ways:
+They should be compiled in three ways:
 
-* Linux library .so for the TeamServer that are loaded by the TeamServer at start. They are stored in TeamServerModules.
+* Linux library (.so) for the TeamServer, which are loaded by the TeamServer at startup. They are stored in TeamServerModules.
 
 ![image](https://github.com/user-attachments/assets/080b03b8-91be-4f24-950c-97e3c79728e3)
 
 ![image](https://github.com/user-attachments/assets/1ba426b0-73da-4185-92c9-a31241363192)
 
-* Linux library .so for the Beacon, that are loaded by the Beacon when send with the loadModule instruction. When compiled to this end, they don't contain any static strings and only the necessary functions.
+* Linux library (.so) for the Beacon, which are loaded by the Beacon when sent with the loadModule instruction. When compiled for this purpose, they don't contain any static strings and include only the necessary functions.
 
 ![image](https://github.com/user-attachments/assets/133fcb48-fe4c-4ce4-b44c-132c13fea83e)
 
-* Windows library .dll for the Beacon, that are loaded by the Beacon when send with the loadModule instruction. When compiled to this end, they don't contain any static strings, and only the necessary functions.
+* Windows library (.dll) for the Beacon, which are loaded by the Beacon when sent with the loadModule instruction. When compiled for this purpose, they don't contain any static strings and include only the necessary functions.
 
 ![image](https://github.com/user-attachments/assets/b98c0544-498c-43bb-b2b3-d5cebc397d6b)
 
