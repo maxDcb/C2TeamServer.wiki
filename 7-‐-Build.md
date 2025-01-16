@@ -108,3 +108,24 @@ Beacons are in: "Release\Beacons"
 Modules DLL in: "Release\Modules"   
 
 These artifacts should be placed in the WindowsModulesDirectoryPath and WindowsBeaconsDirectoryPath, which have default values of ./Release/WindowsModules and ./Release/WindowsBeacons, respectively, in the TeamServer context, to be used by the TeamServer during execution.
+
+
+## Build the Linux Beacons and Modules
+
+
+```
+git clone https://github.com/maxDcb/C2LinuxImplant.git
+cd C2LinuxImplant
+git submodule update --init   
+mkdir build  
+cd build 
+cmake ..
+make -j4
+```
+
+### Production
+
+Beacons are in: "Release\Beacons"  
+Modules DLL in: "Release\Modules"   
+
+These artifacts should be placed in the LinuxModulesDirectoryPath and LinuxBeaconsDirectoryPath, which have default values of ./Release/LinuxModules and ./Release/LinuxBeacons, respectively, in the TeamServer context, to be used by the TeamServer during execution.
