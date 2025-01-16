@@ -1,3 +1,8 @@
+# Beacon Configuration
+
+The beacon configuration is set in beacon/beacon/BeaconConfig.json and requires recompilation to be applied. It is composed of the HTTP/HTTPS configuration (ListenerHttpConfig/ListenerHttpsConfig). For these settings to work, they need to match the TeamServer settings. Additionally, the ModulesConfig is related to the modules that are loaded during the execution of the beacon.
+
+
 # Windows Beacon
 
 Windows Beacons and command modules are compiled separately in another [project](https://github.com/maxDcb/C2Implant), but a compiled version is provided in WindowsBeacons  and WindowsModules to be able to use it directly.
