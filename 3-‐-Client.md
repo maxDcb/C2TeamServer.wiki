@@ -9,15 +9,21 @@ The client is composed of 3 main sections:
 
 ## Terminal
 
-Terminal tab is use to interact with the TeamServer. Currently, there are 3 commands available. They are implemented using GRPC command and python modules making the integration of new technique quick and easy.
+Terminal tab is use to interact with the TeamServer. You can type ,"help" to get the list of available command. They are implemented using GRPC command and python modules making the integration of new technique quick and easy.
 
-![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/GenerateDropper.png?raw=true)  
+![image](https://github.com/user-attachments/assets/2eee2eb4-1c78-4922-90fe-3a0dd44f1f23)
 
-| Mehode           | Description      |
-| :--------------- | :--------------- |
-| Host             | Upload a file on the teamserver to be downloaded by a web request from a web listener (http/https). |
-| Generate         | Mode available: <br>WindowsExecutable generate 2 droppers, an EXE and a DLL from the appropriate beacon link to the given listener.<br>GoWindowsExecutable, generate 3 modules dropper compiled with go, one EXE, one DLL and one SVC from the appropriate beacon link to the given listener |
-| GenerateAndHost  | Mode available: <br>PowershellWebDelivery generate a payload that is store on the teamserver to be downloaded by a web request from a web listener (http/https), and the one-liner in powershell to deliver the payload. |
+![image](https://github.com/user-attachments/assets/a7bff234-bb6a-4ac0-ba7b-afc6dfa0f9d7)
+
+New droppers can be added creating new git repo to the "DropperModules.conf" file, they need to meet some light requirement and are then available using the Dropper command:
+
+![image](https://github.com/user-attachments/assets/dfd2138d-15ea-4d7b-9032-fab85f9c916f)
+
+Socks5 server is now also part of the Terminal panel, "Socks start" start a socks server on port 1080 then the bind command, link the socks5 server to the running beacon:
+
+![image](https://github.com/user-attachments/assets/a78ec242-f84c-4507-a271-5af2e38daca8)
+
+
 
 ## Session
 
