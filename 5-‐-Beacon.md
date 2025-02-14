@@ -51,7 +51,5 @@ To launch a beacon available in LinuxBeacons use the following syntax on a Linux
 
 ## Caveat
 
-The binary are not statically linked with std so it could fail to start.
-
-![image](https://github.com/user-attachments/assets/b4ed975c-fd4f-450f-bf71-c6f58594d79d)
+The binary are compiled using the libc of Ubuntu 20, which mean that it will work for newer libc version but not older ones.
 
