@@ -30,6 +30,8 @@ Listener and Beacons can communicate through TCP, SMB, HTTP ,HTTPS and Github is
 
 A compiled version of the TeamServer is ready to use in the Releases, with some default certificats for GRPC communication and HTTP Listener:
 
+## TeamServer 
+
 The TeamServer binary is in Release/TeamServer  
 it's launched using 
 
@@ -40,20 +42,17 @@ cd Release/TeamServer
 
 ![alt text](https://github.com/maxDcb/C2TeamServer/blob/master/images/TeamServerLaunch.png?raw=true)
 
-The Python Client is in Release/Client 
-It's launched using 'python3 GUI.py'  
+## Client
+
+The Python Client is installed with pipx using the following command:
 
 ```
-pip3 install pycryptodome
-pip3 install grpcio==1.66.1
-pip3 install PyQt5
-pip3 install pyqtdarktheme
-pip3 install protobuf==5.27.0
+pipx install git+https://github.com/maxDcb/C2TeamServer.git#subdirectory=C2Client 
 ```
 
+The public key from the TeamServer is used by the client to authenticate to the TeamServer
+
 ```
-cd  Release/Client 
-# --dev is to specify that the GRPC hostname in the SSL certificat will not be checked
-# --ip is the ip of the TeamServer
-python3 GUI.py --ip 127.0.0.0 --port 50051 --dev
+export CA_CERT_PATH=/path/to/teamserver/cert/server.crt
+c2client --ip 127.0.0.0 --port 50051 --dev
 ```
